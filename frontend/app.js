@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = 'https://smart-attendance-system-5zmq.onrender.com';
 let currentUser = null;
 let authToken = null;
 let selectedRole = 'student';
