@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendX — Smart Attendance Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Auth View (Login + Register with Role Tabs) -->
+  <section id="auth-view" class="auth-page">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="logo-badge">AX</div>
+        <div>
+          <h1>AttendX</h1>
+          <p class="subtitle">Smart Attendance Management System</p>
+        </div>
+      </div>
+
+      <!-- Mode Toggle -->
+      <div class="mode-switch">
+        <button type="button" id="tab-login" class="active">Sign In</button>
+        <button type="button" id="tab-register">Create Account</button>
+      </div>
+
+      <!-- Role Selector -->
+      <div class="role-pills" id="role-pills">
+        <button type="button" data-role="student" class="active">Student</button>
+        <button type="button" data-role="teacher">Teacher</button>
+        <button type="button" data-role="admin" id="admin-role-pill">Admin</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" placeholder="you@college.edu" required />
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter password" required />
+        <button type="submit" class="btn-primary">Sign In</button>
+        <p id="auth-error" class="error-text"></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden">
+        <label for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" placeholder="e.g., Taniska Kumari" required />
+        <label for="reg-email">Email Address</label>
+        <input type="email" id="reg-email" placeholder="you@college.edu" required />
+        <div class="grid-2-tight">
+          <div>
+            <label for="reg-dept">Department</label>
+            <input type="text" id="reg-dept" placeholder="CSD" required />
+          </div>
+          <div>
+            <label for="reg-id">Roll No / Emp ID</label>
+            <input type="text" id="reg-id" placeholder="CSD-2024-09" required />
+          </div>
+        </div>
+        <label for="reg-password">Create Password</label>
+        <input type="password" id="reg-password" placeholder="Min. 6 characters" required />
+        <button type="submit" class="btn-primary">Create Account</button>
+        <p id="reg-error" class="error-text"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Responsive Dashboard -->
+  <div id="dashboard-view" class="app-layout hidden">
+    <div id="sidebar-overlay" class="overlay hidden"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-badge sm">AX</div>
+        <span class="brand-text">AttendX</span>
+      </div>
+      <div id="user-card" class="user-card"></div>
+      <nav id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="btn-ghost">Toggle Dark Mode</button>
+        <button id="logout-btn" class="btn-outline">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-btn" class="menu-btn" aria-label="Menu">☰</button>
+          <div>
+            <h2 id="page-title">Dashboard</h2>
+            <p id="institution-label" class="subtitle-sm"></p>
+          </div>
+        </div>
+        <button id="export-csv-btn" class="btn-secondary hidden">Export CSV</button>
+      </header>
+      <div id="content-area"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
